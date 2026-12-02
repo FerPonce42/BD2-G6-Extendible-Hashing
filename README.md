@@ -54,6 +54,7 @@ Este README explica cómo levantar todo desde cero y cómo reproducir las prueba
 - Python (en Windows: `py`).
 - Git.
 - Terminal dentro de la carpeta del proyecto.
+- En Git Bash (Windows), una vez por terminal y antes de los `docker exec`: `export MSYS_NO_PATHCONV=1`
 
 ---
 
@@ -81,6 +82,7 @@ docker cp data bd2_g6_hashing:/app/data
 El contenedor no ve los archivos de Windows.
 
 ### 4. Crear la tabla y cargar el CSV
+Si estás en Git Bash, primero corre `export MSYS_NO_PATHCONV=1` (si no, Docker rechaza la ruta `/app`).
 ```
 docker exec -w /app bd2_g6_hashing psql -U postgres -d hashing_db -f sql/cargar_buses.sql
 ```
